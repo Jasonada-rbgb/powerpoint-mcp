@@ -1,16 +1,9 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/ykuwai/ppt-mcp/main/assets/ppt-mcp-logo-letter.png" alt="PowerPoint MCP" width="480">
-</p>
+<h1 align="center">PowerPoint MCP</h1>
 
 <p align="center">
-  <a href="README_ja.md">日本語版はこちら</a>
-</p>
-
-<p align="center">
-  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.10%2B-blue.svg" alt="Python"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License"></a>
+  <img src="https://img.shields.io/badge/Python-3.10%2B-blue.svg" alt="Python">
+  <img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License">
   <img src="https://img.shields.io/badge/Platform-Windows-0078d4.svg" alt="Platform">
-  <a href="https://pepy.tech/projects/ppt-mcp"><img src="https://static.pepy.tech/personalized-badge/ppt-mcp?period=total&units=ABBREVIATION&left_color=BLACK&right_color=GREEN&left_text=downloads" alt="Downloads"></a>
 </p>
 
 <p align="center">
@@ -37,36 +30,25 @@ An MCP (Model Context Protocol) server that gives AI agents full control over a 
 
 ## 🚀 Getting Started
 
-Standard config — works in Claude Desktop, Cursor, `.mcp.json`, and most other MCP clients:
+Standard config — works in Gemini CLI, Claude Desktop, Cursor, `.mcp.json`, and most other MCP clients. Install directly from this repository with `uvx`:
 
 ```json
 {
   "mcpServers": {
     "powerpoint": {
       "command": "uvx",
-      "args": ["ppt-mcp"]
+      "args": ["--from", "git+https://github.com/Jasonada-rbgb/powerpoint-mcp.git", "ppt-mcp"]
     }
   }
 }
 ```
 
-### Claude Code
+To pin an exact version, append a tag — e.g. `...powerpoint-mcp.git@v1.7.0`.
 
-**User-scoped** (available in all projects)
-```bash
-claude mcp add powerpoint uvx ppt-mcp
-```
+### Gemini CLI
 
-**Project-scoped** (stored in `.mcp.json`, shared with your team)
-```bash
-claude mcp add --scope project powerpoint uvx ppt-mcp
-```
-
-### Cursor
-
-[![Install in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=ppt-mcp&config=eyJ0eXBlIjoic3RkaW8iLCJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyJwcHQtbWNwIl19)
-
-Or add manually to `~/.cursor/mcp.json` using the standard config above.
+Add the block above to `%USERPROFILE%\.gemini\settings.json` (user-wide) or a project
+`.gemini\settings.json`.
 
 ### Claude Desktop
 
@@ -77,24 +59,18 @@ Edit `%APPDATA%\Claude\claude_desktop_config.json` using the standard config abo
 Edit `~/.codex/config.toml`:
 
 ```toml
-[mcp_servers.ppt-mcp]
+[mcp_servers.powerpoint]
 command = "uvx"
-args = ["ppt-mcp"]
+args = ["--from", "git+https://github.com/Jasonada-rbgb/powerpoint-mcp.git", "ppt-mcp"]
 ```
 
 Or use the standard JSON config above in `.codex/config.json`.
 
-### VS Code
-
-```bash
-code --add-mcp '{"name":"powerpoint","command":"uvx","args":["ppt-mcp"]}'
-```
-
 ### From source
 
 ```bash
-git clone https://github.com/ykuwai/ppt-mcp.git
-cd ppt-mcp
+git clone https://github.com/Jasonada-rbgb/powerpoint-mcp.git
+cd powerpoint-mcp
 uv sync
 ```
 
@@ -105,7 +81,7 @@ uv sync
       "command": "uv",
       "args": [
         "--directory",
-        "C:\\path\\to\\ppt-mcp",
+        "C:\\path\\to\\powerpoint-mcp",
         "run",
         "mcp",
         "run",

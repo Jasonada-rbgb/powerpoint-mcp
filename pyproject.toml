@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 authors = [
-    { name = "ykuwai" },
+    { name = "Jasonada-rbgb" },
 ]
 keywords = [
     "mcp",
@@ -45,9 +45,9 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/ykuwai/ppt-mcp"
-Repository = "https://github.com/ykuwai/ppt-mcp"
-Issues = "https://github.com/ykuwai/ppt-mcp/issues"
+Homepage = "https://github.com/Jasonada-rbgb/powerpoint-mcp"
+Repository = "https://github.com/Jasonada-rbgb/powerpoint-mcp"
+Issues = "https://github.com/Jasonada-rbgb/powerpoint-mcp/issues"
 
 [project.scripts]
 ppt-mcp = "src.server:main"
